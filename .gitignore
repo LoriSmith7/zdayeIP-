@@ -1,0 +1,43 @@
+# Local configuration
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Tests and tooling
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Runtime data
+data/
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
+proxies.txt
+proxies.txt.bak
+*.log
+*.tmp
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Unrelated workspace content
+skill-https-github-com-mattpocock-skills/
+
