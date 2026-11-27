@@ -1,6 +1,6 @@
-# 站大爷可用代理 IP 文本池
+# 可用代理 IP 文本池
 
-从 [站大爷免费代理页](https://www.zdaye.com/free/) 抓取代理候选，
+从 [免费代理页](https://www.zdaye.com/free/) 抓取代理候选，
 逐个验证后把可用代理写入项目根目录的
 `E:\Codex\IP爬\proxies.txt`。每行一个可以直接配置到
 HTTP 客户端的 `IP:端口`：
