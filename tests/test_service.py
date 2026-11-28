@@ -127,3 +127,11 @@ async def test_health_snapshot_reports_degraded_source(tmp_path) -> None:
 
     assert health["status"] == "degraded"
     assert health["source_blocked"] is True
+
+
+async def test_stop_closes_source_when_background_is_disabled(tmp_path) -> None:
+    service, _ = make_service(tmp_path, source_result())
+
+    await service.stop()
+
+    assert service.source.close_called is True

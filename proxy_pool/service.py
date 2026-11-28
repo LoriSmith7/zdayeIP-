@@ -56,21 +56,22 @@ class ProxyPoolService:
         logger.info("Proxy pool background workers started")
 
     async def stop(self) -> None:
-        if not self._started:
-            return
-        self._started = False
-        self._stop_event.set()
-        tasks = list(self._background_tasks)
-        if self._manual_task is not None and not self._manual_task.done():
-            tasks.append(self._manual_task)
-        for task in tasks:
-            task.cancel()
-        if tasks:
-            await asyncio.gather(*tasks, return_exceptions=True)
-        self._background_tasks.clear()
-        self._manual_task = None
+        was_started = self._started
+        if was_started:
+            self._started = False
+            self._stop_event.set()
+            tasks = list(self._background_tasks)
+            if self._manual_task is not None and not self._manual_task.done():
+                tasks.append(self._manual_task)
+            for task in tasks:
+                task.cancel()
+            if tasks:
+                await asyncio.gather(*tasks, return_exceptions=True)
+            self._background_tasks.clear()
+            self._manual_task = None
         await self.source.close()
-        logger.info("Proxy pool background workers stopped")
+        if was_started:
+            logger.info("Proxy pool background workers stopped")
 
     async def _wait_or_stop(self, seconds: float) -> bool:
         try:
